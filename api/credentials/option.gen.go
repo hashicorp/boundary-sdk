@@ -179,6 +179,18 @@ func WithJsonCredentialObject(inObject map[string]interface{}) Option {
 	}
 }
 
+func WithEntraUsernamePasswordCredentialPassword(inPassword string) Option {
+	return func(o *options) {
+		raw, ok := o.postMap["attributes"]
+		if !ok {
+			raw = any(map[string]any{})
+		}
+		val := raw.(map[string]any)
+		val["password"] = inPassword
+		o.postMap["attributes"] = val
+	}
+}
+
 func WithPasswordCredentialPassword(inPassword string) Option {
 	return func(o *options) {
 		raw, ok := o.postMap["attributes"]
@@ -247,6 +259,18 @@ func DefaultSshPrivateKeyCredentialPrivateKeyPassphrase() Option {
 		}
 		val := raw.(map[string]any)
 		val["private_key_passphrase"] = nil
+		o.postMap["attributes"] = val
+	}
+}
+
+func WithEntraUsernamePasswordCredentialUsername(inUsername string) Option {
+	return func(o *options) {
+		raw, ok := o.postMap["attributes"]
+		if !ok {
+			raw = any(map[string]any{})
+		}
+		val := raw.(map[string]any)
+		val["username"] = inUsername
 		o.postMap["attributes"] = val
 	}
 }
